@@ -58,7 +58,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/api/contact/messages`
+        `${import.meta.env.VITE_API_BASE_URL}/api/contact/messages`,
         {
           method: 'POST',
           headers: {
