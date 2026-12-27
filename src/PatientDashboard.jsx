@@ -31,7 +31,7 @@ function PatientDashboard() {
       setError('')
 
       const response = await axios.get(
-        'http://localhost:8080/api/appointments/patient/me',
+        `${import.meta.env.VITE_API_BASE_URL}/api/appointments/patient/me`,
         authConfig
       )
 
@@ -69,7 +69,7 @@ function PatientDashboard() {
 
     try {
       await axios.delete(
-        `http://localhost:8080/api/appointments/patient/me/${id}`,
+        `${import.meta.env.VITE_API_BASE_URL}/api/appointments/patient/me/${id}`,
         authConfig
       )
 

@@ -48,10 +48,10 @@ function AdminDashboard() {
         appointmentResponse,
         contactMessageResponse
       ] = await Promise.all([
-         axios.get('http://localhost:8080/api/patients', authConfig),
-         axios.get('http://localhost:8080/api/doctors', authConfig),
-         axios.get('http://localhost:8080/api/appointments', authConfig),
-         axios.get('http://localhost:8080/api/contact/messages', authConfig)
+         axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/patients`, authConfig),
+         axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/doctors`, authConfig),
+         axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/appointments`, authConfig),
+         axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/contact/messages`, authConfig)
       ])
 
       setPatients(patientResponse.data)
@@ -104,7 +104,7 @@ function AdminDashboard() {
 
       if (doctorId === null) {
         await axios.post(
-          'http://localhost:8080/api/doctors',
+          `${import.meta.env.VITE_API_BASE_URL}/api/doctors`,
           doctorData,
           authConfig
         )
@@ -113,7 +113,7 @@ function AdminDashboard() {
 
       } else {
         await axios.put(
-          `http://localhost:8080/api/doctors/${doctorId}`,
+          `${import.meta.env.VITE_API_BASE_URL}/api/doctors/${doctorId}`,
           doctorData,
           authConfig
         )
@@ -156,7 +156,7 @@ function AdminDashboard() {
 
     try {
       await axios.delete(
-        `http://localhost:8080/api/doctors/${id}`,
+        `${import.meta.env.VITE_API_BASE_URL}/api/doctors/${id}`,
         authConfig
       )
 
@@ -173,7 +173,7 @@ function AdminDashboard() {
   async function updateAppointmentStatus(id, status) {
     try {
       await axios.put(
-        `http://localhost:8080/api/appointments/${id}/status`,
+        `${import.meta.env.VITE_API_BASE_URL}/api/appointments/${id}/status`,
         { status: status },
         authConfig
       )
@@ -197,7 +197,7 @@ function AdminDashboard() {
 
     try {
       await axios.delete(
-        `http://localhost:8080/api/appointments/${id}`,
+        `${import.meta.env.VITE_API_BASE_URL}/api/appointments/${id}`,
         authConfig
       )
 
@@ -221,7 +221,7 @@ async function deleteContactMessage(id) {
 
   try {
     await axios.delete(
-      `http://localhost:8080/api/contact/messages/${id}`,
+      `${import.meta.env.VITE_API_BASE_URL}/api/contact/messages/${id}`,
       authConfig
     )
 

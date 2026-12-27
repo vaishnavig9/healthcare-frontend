@@ -43,7 +43,7 @@ function Appointment({ selectedDoctor, setSelectedDoctor }) {
       }
 
       const response = await axios.post(
-        'http://localhost:8080/api/appointments/book',
+        `${import.meta.env.VITE_API_BASE_URL}/api/appointments/book`,
         appointmentData,
         {
           headers: {
