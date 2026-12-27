@@ -64,7 +64,7 @@ if (password !== confirmPassword) {
       setLoading(true)
 
       const response = await axios.post(
-        'http://localhost:8080/api/patients/register',
+       `${import.meta.env.VITE_API_BASE_URL}/api/patients/register`,
         {
           name: name,
           email: email,

@@ -1,17 +1,40 @@
-import { useState } from 'react'
+
+import { useState, useEffect } from 'react'
+import API from './api'
 import './App.css'
 import Doctor from './Doctor'
 import Appointment from './Appointment'
-import { Link } from 'react-router-dom'
-import { Routes, Route } from 'react-router-dom'
+import { Link, Routes, Route } from 'react-router-dom'
 import Login from './Login'
 import Register from './Register'
 import PatientDashboard from './PatientDashboard'
 import AdminDashboard from './AdminDashboard'
-import { HeartPulse, Smile, Brain } from 'lucide-react'
+import { HeartPulse, Sparkles, Stethoscope } from 'lucide-react'
 
 function App() {
   const [selectedDoctor, setSelectedDoctor] = useState('')
+
+  const [doctors, setDoctors] = useState([])
+  const [loadingDoctors, setLoadingDoctors] = useState(true)
+  const [doctorError, setDoctorError] = useState('')
+
+  useEffect(() => {
+    API.getDoctors()
+      .then(data => {
+        setDoctors(
+          data.filter(doctor =>
+            ['Dr. Rahul Sharma', 'Dr. Priya Patil'].includes(doctor.name)
+          )
+        )
+      })
+      .catch(error => {
+        console.error('Doctors API error:', error)
+        setDoctorError('Unable to load doctors.')
+      })
+      .finally(() => {
+        setLoadingDoctors(false)
+      })
+  }, [])
 
   function handleBookAppointment(doctorName) {
     setSelectedDoctor(doctorName)
@@ -35,8 +58,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://localhost:8080/api/contact/messages',
-        
+        `${import.meta.env.VITE_API_BASE_URL}/api/contact/messages`
         {
           method: 'POST',
           headers: {
@@ -46,7 +68,7 @@ function App() {
         }
       )
 
-      console.log("Contact API response:", response.status)
+      console.log('Contact API response:', response.status)
 
       if (!response.ok) {
         throw new Error('Unable to send message')
@@ -79,6 +101,7 @@ function App() {
 
             {/* Navigation Bar */}
             <nav className="navbar">
+
               <h2 className="logo">
                 HealthCare<span>+</span>
               </h2>
@@ -95,12 +118,14 @@ function App() {
                 <Link to="/login">Login</Link>
                 <Link to="/register">Register</Link>
               </div>
+
             </nav>
 
             {/* Hero Section */}
             <section className="hero" id="home">
 
               <div className="hero-content">
+
                 <p className="hero-tag">
                   WELCOME TO HEALTHCARE+
                 </p>
@@ -117,6 +142,7 @@ function App() {
                 <a className="hero-button" href="#appointment">
                   Book Your Appointment
                 </a>
+
               </div>
 
               <div className="hero-visual">
@@ -133,58 +159,88 @@ function App() {
             <section className="services" id="services">
 
               <div className="services-heading">
+
                 <p className="section-tag">OUR SPECIALITIES</p>
 
                 <h2>Healthcare Services We Provide</h2>
 
                 <p className="services-description">
                   Comprehensive medical care with experienced
-                  specialists to support your healthier life.
+                  doctors to support your healthier life.
                 </p>
+
               </div>
 
               <div className="service-container">
 
+                {/* Service 1 - Cardiology */}
                 <div className="service-card">
+
                   <div className="service-icon heart-icon">
                     <HeartPulse />
                   </div>
+
                   <span className="service-number">01</span>
+
                   <h3>Cardiology</h3>
+
                   <p>
                     Expert heart care, diagnosis and treatment
                     to keep your heart healthy.
                   </p>
-                  <span className="service-link">Specialist Care →</span>
+
+                  <span className="service-link">
+                    Specialist Care →
+                  </span>
+
                 </div>
 
+                {/* Service 2 - Dermatology */}
                 <div className="service-card">
+
                   <div className="service-icon dental-icon">
-                    <Smile />
+                    <Sparkles />
                   </div>
+
                   <span className="service-number">02</span>
-                  <h3>Dental Care</h3>
+
+                  <h3>Dermatology</h3>
+
                   <p>
-                    Complete dental checkups and treatments
-                    for a healthy and beautiful smile.
+                    Professional skin and hair care with
+                    expert diagnosis and treatment.
                   </p>
-                  <span className="service-link">Specialist Care →</span>
+
+                  <span className="service-link">
+                    Specialist Care →
+                  </span>
+
                 </div>
 
+                {/* Service 3 - General Medicine */}
                 <div className="service-card">
+
                   <div className="service-icon brain-icon">
-                    <Brain />
+                    <Stethoscope />
                   </div>
+
                   <span className="service-number">03</span>
-                  <h3>Neurology</h3>
+
+                  <h3>General Medicine</h3>
+
                   <p>
-                    Specialised care for brain, nerves
-                    and neurological conditions.
+                    Medical care for common illnesses,
+                    routine checkups and general health.
                   </p>
-                  <span className="service-link">Specialist Care →</span>
+
+                  <span className="service-link">
+                    Explore Care →
+                  </span>
+
                 </div>
 
               </div>
+
             </section>
 
             {/* Doctors Section */}
@@ -196,52 +252,83 @@ function App() {
 
               <div className="doctor-container">
 
-                <Doctor
-                  name="Dr. Rahul Sharma"
-                  specialization="Cardiologist"
-                  qualification="MBBS, MD (Cardiology)"
-                  experience="10 Years"
-                  rating="4.8"
-                  reviews="120"
-                  fee="700"
-                  image="/images/doctor1.jpeg"
-                  onBookClick={handleBookAppointment}
-                />
+                {loadingDoctors && (
+                  <p>Loading doctors...</p>
+                )}
 
-                <Doctor
-                  name="Dr. Priya Patil"
-                  specialization="Dermatology"
-                  qualification="MBBS"
-                  experience="8 Years"
-                  rating="4.9"
-                  reviews="95"
-                  fee="500"
-                  image="/images/doctor2.png"
-                  onBookClick={handleBookAppointment}
-                />
+                {doctorError && (
+                  <p>{doctorError}</p>
+                )}
+
+                {!loadingDoctors &&
+                  !doctorError &&
+                  doctors.map(doctor => (
+
+                    <Doctor
+                      key={doctor.id}
+                      name={doctor.name}
+                      specialization={doctor.specialization}
+                      qualification={doctor.qualification}
+                      experience={`${doctor.experience} Years`}
+                      rating={
+                        doctor.name === 'Dr. Rahul Sharma'
+                          ? '4.8'
+                          : '4.9'
+                      }
+                      reviews={
+                        doctor.name === 'Dr. Rahul Sharma'
+                          ? '120'
+                          : '95'
+                      }
+                      fee={
+                        doctor.name === 'Dr. Rahul Sharma'
+                          ? '700'
+                          : '500'
+                      }
+                      image={
+                        doctor.name === 'Dr. Rahul Sharma'
+                          ? '/images/doctor1.jpeg'
+                          : '/images/doctor2.png'
+                      }
+                      onBookClick={handleBookAppointment}
+                    />
+
+                  ))}
+
+                {!loadingDoctors &&
+                  !doctorError &&
+                  doctors.length === 0 && (
+                    <p>No doctors available right now.</p>
+                  )}
 
               </div>
+
             </section>
 
             {/* Appointment Section */}
             <section id="appointment">
+
               <Appointment
                 selectedDoctor={selectedDoctor}
                 setSelectedDoctor={setSelectedDoctor}
               />
+
             </section>
 
             {/* About Section */}
             <section className="healthcare-about" id="about">
 
               <div className="about-image">
+
                 <img
                   src="/images/about.jpeg"
                   alt="Healthcare professional"
                 />
+
               </div>
 
               <div className="about-content">
+
                 <p className="section-tag">ABOUT HEALTHCARE+</p>
 
                 <h2>
@@ -276,6 +363,7 @@ function App() {
                   </div>
 
                 </div>
+
               </div>
 
             </section>
@@ -284,17 +372,24 @@ function App() {
             <section className="contact-section" id="contact">
 
               <div className="contact-heading">
+
                 <p className="section-tag">GET IN TOUCH</p>
-                <h2>Contact <span>HealthCare+</span></h2>
+
+                <h2>
+                  Contact <span>HealthCare+</span>
+                </h2>
+
                 <p>
                   Have questions or need assistance?
                   We are here to help you.
                 </p>
+
               </div>
 
               <div className="contact-container">
 
                 <div className="contact-info">
+
                   <h3>Let's Connect</h3>
 
                   <div className="contact-item">
@@ -316,9 +411,11 @@ function App() {
                     <h4>Working Hours</h4>
                     <p>Monday - Saturday: 9 AM - 6 PM</p>
                   </div>
+
                 </div>
 
                 <div className="contact-form">
+
                   <h3>Send Us a Message</h3>
 
                   <form onSubmit={handleContactSubmit}>
@@ -356,19 +453,23 @@ function App() {
                     </button>
 
                   </form>
+
                 </div>
 
               </div>
+
             </section>
 
             {/* Footer */}
             <footer className="footer">
+
               <h2>HealthCare+</h2>
 
               <div className="footer-bottom">
                 <p>© 2026 HealthCare+. All Rights Reserved.</p>
                 <p>Designed & Developed by Vaishnavi Godbharle.</p>
               </div>
+
             </footer>
 
           </div>
