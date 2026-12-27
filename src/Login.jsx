@@ -18,7 +18,7 @@ function Login() {
 
       if (role === 'admin') {
         const response = await axios.post(
-          'http://localhost:8080/api/admin/login',
+          `${import.meta.env.VITE_API_BASE_URL}/api/admin/login`,
           { email, password }
         )
 
@@ -33,7 +33,7 @@ function Login() {
 
       } else {
         const response = await axios.post(
-          'http://localhost:8080/api/auth/login',
+          `${import.meta.env.VITE_API_BASE_URL}/api/auth/login`,
           { email, password }
         )
 
